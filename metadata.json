@@ -1,0 +1,6 @@
+{
+  "name": "BluePad",
+  "description": "BluePad – Wireless PC Controller with DualSense-inspired landscape UI, multi-touch analog sticks, analog triggers, Mouse & Keyboard modes, and binary Bluetooth RFCOMM protocol for Windows Receiver.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

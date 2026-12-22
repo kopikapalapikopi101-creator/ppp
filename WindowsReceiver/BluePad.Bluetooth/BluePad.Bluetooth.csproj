@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>BluePad.Bluetooth</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="InTheHand.Net.Bluetooth" Version="4.2.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BluePad.Protocol\BluePad.Protocol.csproj" />
+    <ProjectReference Include="..\BluePad.Input\BluePad.Input.csproj" />
+  </ItemGroup>
+</Project>

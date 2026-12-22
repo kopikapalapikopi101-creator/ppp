@@ -1,0 +1,210 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+enum class ControllerTheme(
+    val displayName: String,
+    val subtitle: String
+) {
+    GLACIER_BLUE("Glacier Blue", "Pearl white & electric blue"),
+    CRIMSON_PULSE("Crimson Pulse", "Arctic white & ruby neon"),
+    CYBER_EMERALD("Cyber Emerald", "Ice white & neon emerald"),
+    VIOLET_OVERDRIVE("Violet Overdrive", "Pearl white & electric violet"),
+    MIDNIGHT_OBSIDIAN("Midnight Obsidian", "Stealth black & cyan glow")
+}
+
+data class BluePadPalette(
+    val cockpitBgTop: Color,
+    val cockpitBgBottom: Color,
+    val shellLight: Color,
+    val shellMid: Color,
+    val shellShadow: Color,
+    val shellRimHighlight: Color,
+    val bodyDarkTop: Color,
+    val bodyDarkBottom: Color,
+    val bodyRecess: Color,
+    val touchpadTop: Color,
+    val touchpadBottom: Color,
+    val buttonTop: Color,
+    val buttonBottom: Color,
+    val buttonRim: Color,
+    val accent: Color,
+    val accentBright: Color,
+    val accentDeep: Color,
+    val accentGlow: Color,
+    val statusConnected: Color,
+    val statusConnecting: Color,
+    val statusDisconnected: Color,
+    val textPrimary: Color,
+    val textSecondary: Color,
+    val divider: Color,
+    val triangleColor: Color,
+    val squareColor: Color,
+    val circleColor: Color,
+    val crossColor: Color,
+    val isDarkShell: Boolean = false
+)
+
+fun paletteForTheme(theme: ControllerTheme): BluePadPalette {
+    val baseConnected = Color(0xFF22E06B)
+    val baseConnecting = Color(0xFFFFB74D)
+    val baseDisconnected = Color(0xFFE53945)
+
+    return when (theme) {
+        ControllerTheme.GLACIER_BLUE -> BluePadPalette(
+            cockpitBgTop = Color(0xFF040712),
+            cockpitBgBottom = Color(0xFF080F22),
+            shellLight = Color(0xFFF4F6FC),
+            shellMid = Color(0xFFDCE2EE),
+            shellShadow = Color(0xFFAAB5C9),
+            shellRimHighlight = Color(0xFFFFFFFF),
+            bodyDarkTop = Color(0xFF151C2B),
+            bodyDarkBottom = Color(0xFF090D16),
+            bodyRecess = Color(0xFF060911),
+            touchpadTop = Color(0xFF111827),
+            touchpadBottom = Color(0xFF0B101C),
+            buttonTop = Color(0xFF232A38),
+            buttonBottom = Color(0xFF0E121B),
+            buttonRim = Color(0xFF3E4A63),
+            accent = Color(0xFF1F8BFF),
+            accentBright = Color(0xFF4FC3FF),
+            accentDeep = Color(0xFF0051CC),
+            accentGlow = Color(0xFF1A7BFF),
+            statusConnected = baseConnected,
+            statusConnecting = baseConnecting,
+            statusDisconnected = baseDisconnected,
+            textPrimary = Color(0xFFF4F7FD),
+            textSecondary = Color(0xFF93A3C2),
+            divider = Color(0xFF22304D),
+            triangleColor = Color(0xFF2DE5B5),
+            squareColor = Color(0xFFE96BE0),
+            circleColor = Color(0xFFF44F5A),
+            crossColor = Color(0xFF4B9BFF)
+        )
+
+        ControllerTheme.CRIMSON_PULSE -> BluePadPalette(
+            cockpitBgTop = Color(0xFF0D0408),
+            cockpitBgBottom = Color(0xFF1B0710),
+            shellLight = Color(0xFFF6F2F4),
+            shellMid = Color(0xFFE4D8DD),
+            shellShadow = Color(0xFFB59DA7),
+            shellRimHighlight = Color(0xFFFFFFFF),
+            bodyDarkTop = Color(0xFF1E141A),
+            bodyDarkBottom = Color(0xFF0D080C),
+            bodyRecess = Color(0xFF080407),
+            touchpadTop = Color(0xFF1B1117),
+            touchpadBottom = Color(0xFF100A0E),
+            buttonTop = Color(0xFF2C1F26),
+            buttonBottom = Color(0xFF110B0E),
+            buttonRim = Color(0xFF543944),
+            accent = Color(0xFFFF2E55),
+            accentBright = Color(0xFFFF6B88),
+            accentDeep = Color(0xFFB3002B),
+            accentGlow = Color(0xFFFF2952),
+            statusConnected = baseConnected,
+            statusConnecting = baseConnecting,
+            statusDisconnected = baseDisconnected,
+            textPrimary = Color(0xFFFDF4F6),
+            textSecondary = Color(0xFFC29CA7),
+            divider = Color(0xFF4A2533),
+            triangleColor = Color(0xFF2DE5B5),
+            squareColor = Color(0xFFE96BE0),
+            circleColor = Color(0xFFFF525E),
+            crossColor = Color(0xFF58A6FF)
+        )
+
+        ControllerTheme.CYBER_EMERALD -> BluePadPalette(
+            cockpitBgTop = Color(0xFF030B0A),
+            cockpitBgBottom = Color(0xFF071A17),
+            shellLight = Color(0xFFF1F7F6),
+            shellMid = Color(0xFFD5E4E1),
+            shellShadow = Color(0xFF9EB5B0),
+            shellRimHighlight = Color(0xFFFFFFFF),
+            bodyDarkTop = Color(0xFF121F1D),
+            bodyDarkBottom = Color(0xFF080F0E),
+            bodyRecess = Color(0xFF040908),
+            touchpadTop = Color(0xFF0F1E1C),
+            touchpadBottom = Color(0xFF091211),
+            buttonTop = Color(0xFF1E2E2B),
+            buttonBottom = Color(0xFF0C1413),
+            buttonRim = Color(0xFF395953),
+            accent = Color(0xFF00E5A3),
+            accentBright = Color(0xFF5EFFCE),
+            accentDeep = Color(0xFF008F66),
+            accentGlow = Color(0xFF00D69A),
+            statusConnected = baseConnected,
+            statusConnecting = baseConnecting,
+            statusDisconnected = baseDisconnected,
+            textPrimary = Color(0xFFF2FCFA),
+            textSecondary = Color(0xFF8CB5AC),
+            divider = Color(0xFF1F423C),
+            triangleColor = Color(0xFF38F2C4),
+            squareColor = Color(0xFFE96BE0),
+            circleColor = Color(0xFFF44F5A),
+            crossColor = Color(0xFF4B9BFF)
+        )
+
+        ControllerTheme.VIOLET_OVERDRIVE -> BluePadPalette(
+            cockpitBgTop = Color(0xFF080412),
+            cockpitBgBottom = Color(0xFF150A2A),
+            shellLight = Color(0xFFF4F2FA),
+            shellMid = Color(0xFFDCD6EB),
+            shellShadow = Color(0xFFABA0C4),
+            shellRimHighlight = Color(0xFFFFFFFF),
+            bodyDarkTop = Color(0xFF1A152B),
+            bodyDarkBottom = Color(0xFF0B0816),
+            bodyRecess = Color(0xFF07050F),
+            touchpadTop = Color(0xFF161129),
+            touchpadBottom = Color(0xFF0E0A1B),
+            buttonTop = Color(0xFF28223D),
+            buttonBottom = Color(0xFF110D1C),
+            buttonRim = Color(0xFF4B3F70),
+            accent = Color(0xFF9B5CFF),
+            accentBright = Color(0xFFC599FF),
+            accentDeep = Color(0xFF6020CC),
+            accentGlow = Color(0xFF924BFF),
+            statusConnected = baseConnected,
+            statusConnecting = baseConnecting,
+            statusDisconnected = baseDisconnected,
+            textPrimary = Color(0xFFF7F4FF),
+            textSecondary = Color(0xFFA99CC7),
+            divider = Color(0xFF36285C),
+            triangleColor = Color(0xFF2DE5B5),
+            squareColor = Color(0xFFF26BE8),
+            circleColor = Color(0xFFF44F5A),
+            crossColor = Color(0xFF56A0FF)
+        )
+
+        ControllerTheme.MIDNIGHT_OBSIDIAN -> BluePadPalette(
+            cockpitBgTop = Color(0xFF020408),
+            cockpitBgBottom = Color(0xFF060A14),
+            shellLight = Color(0xFF242C3D),
+            shellMid = Color(0xFF181F2C),
+            shellShadow = Color(0xFF0D1119),
+            shellRimHighlight = Color(0xFF3C4966),
+            bodyDarkTop = Color(0xFF121722),
+            bodyDarkBottom = Color(0xFF080A10),
+            bodyRecess = Color(0xFF04060A),
+            touchpadTop = Color(0xFF101724),
+            touchpadBottom = Color(0xFF0A0F18),
+            buttonTop = Color(0xFF252D3D),
+            buttonBottom = Color(0xFF10141D),
+            buttonRim = Color(0xFF455370),
+            accent = Color(0xFF00D4FF),
+            accentBright = Color(0xFF7BE8FF),
+            accentDeep = Color(0xFF0077A3),
+            accentGlow = Color(0xFF00C8F5),
+            statusConnected = baseConnected,
+            statusConnecting = baseConnecting,
+            statusDisconnected = baseDisconnected,
+            textPrimary = Color(0xFFF2F8FF),
+            textSecondary = Color(0xFF8AA0C2),
+            divider = Color(0xFF1E2B42),
+            triangleColor = Color(0xFF2DE5B5),
+            squareColor = Color(0xFFE96BE0),
+            circleColor = Color(0xFFF44F5A),
+            crossColor = Color(0xFF4B9BFF),
+            isDarkShell = true
+        )
+    }
+}

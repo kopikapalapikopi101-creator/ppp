@@ -1,0 +1,134 @@
+{
+  "protocolName": "BluePad Binary RFCOMM Protocol",
+  "version": 1,
+  "serviceName": "BluePadController",
+  "serviceUuid": "b10e9ad0-5f3a-4c7e-9a88-00b10e9ad001",
+  "endianness": "little",
+  "framing": {
+    "magic": [66, 80],
+    "magicHex": "4250",
+    "headerSize": 6,
+    "footerSize": 1,
+    "maxPayloadSize": 64,
+    "crcMismatchResyncStep": 1,
+    "crc": {
+      "algorithm": "CRC-8/MAXIM",
+      "polynomial": "0x31",
+      "reflectedPolynomial": "0x8C",
+      "init": "0x00",
+      "coveredRange": "bytes [2 .. 5 + payloadLength]"
+    }
+  },
+  "packetTypes": {
+    "HELLO_HANDSHAKE": "0x01",
+    "GAMEPAD_STATE": "0x02",
+    "TOUCHPAD_EVENT": "0x03",
+    "MOUSE_EVENT": "0x04",
+    "KEYBOARD_EVENT": "0x05",
+    "HEARTBEAT_PING": "0x06",
+    "HEARTBEAT_PONG": "0x07",
+    "RELEASE_ALL": "0x08",
+    "STATUS_ACK": "0x09"
+  },
+  "capabilities": {
+    "CAP_GAMEPAD": 1,
+    "CAP_ANALOG_TRIGGERS": 2,
+    "CAP_TOUCHPAD": 4,
+    "CAP_MOUSE": 8,
+    "CAP_KEYBOARD": 16
+  },
+  "buttonBits": {
+    "BTN_A_CROSS": 0,
+    "BTN_B_CIRCLE": 1,
+    "BTN_X_SQUARE": 2,
+    "BTN_Y_TRIANGLE": 3,
+    "BTN_L1_LB": 4,
+    "BTN_R1_RB": 5,
+    "BTN_SELECT_BACK": 6,
+    "BTN_START_MENU": 7,
+    "BTN_L3": 8,
+    "BTN_R3": 9,
+    "BTN_GUIDE_BLUEPAD": 10,
+    "BTN_DPAD_UP": 11,
+    "BTN_DPAD_DOWN": 12,
+    "BTN_DPAD_LEFT": 13,
+    "BTN_DPAD_RIGHT": 14,
+    "BTN_TOUCHPAD_CLICK": 15
+  },
+  "touchpadGestures": {
+    "TOUCH_MOVE": "0x01",
+    "TOUCH_SINGLE_TAP": "0x02",
+    "TOUCH_DOUBLE_TAP": "0x03",
+    "TOUCH_LONG_PRESS": "0x04",
+    "TOUCH_TWO_FINGER_TAP": "0x05",
+    "TOUCH_SWIPE_UP": "0x06",
+    "TOUCH_SWIPE_DOWN": "0x07",
+    "TOUCH_SWIPE_LEFT": "0x08",
+    "TOUCH_SWIPE_RIGHT": "0x09"
+  },
+  "mouseButtons": {
+    "MOUSE_LEFT": 1,
+    "MOUSE_RIGHT": 2,
+    "MOUSE_MIDDLE": 4,
+    "MOUSE_DOUBLE_CLICK_PULSE": 8
+  },
+  "keyboardActions": {
+    "KEY_ACTION_DOWN": "0x01",
+    "KEY_ACTION_UP": "0x02",
+    "KEY_ACTION_RELEASE_ALL": "0x03"
+  },
+  "keyboardModifiers": {
+    "MOD_CTRL": 1,
+    "MOD_SHIFT": 2,
+    "MOD_ALT": 4,
+    "MOD_META": 8
+  },
+  "goldenVectors": [
+    {
+      "name": "RELEASE_ALL",
+      "type": "0x08",
+      "seq": 7,
+      "hex": "425001080700C4"
+    },
+    {
+      "name": "GAMEPAD_STATE",
+      "type": "0x02",
+      "seq": 42,
+      "buttonsMask": "0x0821",
+      "leftX": -16384,
+      "leftY": 32767,
+      "rightX": 1234,
+      "rightY": -4321,
+      "l2": 128,
+      "r2": 255,
+      "hex": "425001022A0C210800C0FF7FD2041FEF80FF2F"
+    },
+    {
+      "name": "MOUSE_EVENT",
+      "type": "0x04",
+      "seq": 1,
+      "deltaX": -15,
+      "deltaY": 22,
+      "scrollY": -1,
+      "scrollX": 0,
+      "buttonMask": 1,
+      "hex": "425001040107F1FF1600FF0001F1"
+    },
+    {
+      "name": "KEYBOARD_EVENT",
+      "type": "0x05",
+      "seq": 2,
+      "action": 1,
+      "modifiers": 1,
+      "hidUsageCode": "0x0006",
+      "hex": "42500105020601010600000033"
+    },
+    {
+      "name": "HEARTBEAT_PING",
+      "type": "0x06",
+      "seq": 9,
+      "monotonicMs": "0x12345678",
+      "hex": "425001060904785634126D"
+    }
+  ]
+}
